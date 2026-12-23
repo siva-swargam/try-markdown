@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { tools } from "@/lib/tools-registry";
+import { getEnabledTools } from "@/lib/tools-registry";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -27,7 +27,7 @@ export default function Nav() {
       <div className="mx-auto flex h-12 max-w-screen-xl items-center gap-4 overflow-x-auto px-4">
         <Link href="/" className="shrink-0 font-mono text-sm font-bold text-purple-600 transition-colors hover:text-purple-500 dark:text-purple-400 dark:hover:text-purple-300">TryMarkdown</Link>
         <span className="shrink-0 text-gray-300 dark:text-gray-700">|</span>
-        {tools.map((tool) => {
+        {getEnabledTools().map((tool) => {
           const active = pathname === tool.path;
           return <Link key={tool.slug} href={tool.path} className={`shrink-0 whitespace-nowrap rounded-md px-3 py-1 text-sm transition-colors ${active ? "bg-purple-100 font-medium text-purple-700 dark:bg-purple-900/50 dark:text-purple-300" : "text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200"}`}>{tool.emoji} {tool.name}</Link>;
         })}
